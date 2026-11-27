@@ -400,6 +400,20 @@ def hide_main_window():
             pass
 
 
+def set_mini_mode_window(enabled: bool):
+    win = APP_STATE.get("window")
+    if win is not None:
+        try:
+            if enabled:
+                win.resize(460, 148)
+                win.on_top = True
+            else:
+                win.on_top = False
+                win.resize(1140, 820)
+        except Exception:
+            pass
+
+
 def start_system_tray_thread():
     """Create a native Windows taskbar System Tray icon & menu using pure ctypes."""
     if sys.platform != "win32":
@@ -428,6 +442,7 @@ def start_system_tray_thread():
     ID_SHOW = 1001
     ID_MUTE = 1002
     ID_QUIT = 1003
+    ID_MINI = 1004
 
     WNDPROC = ctypes.WINFUNCTYPE(ctypes.c_ssize_t, wintypes.HWND, wintypes.UINT, ctypes.c_size_t, ctypes.c_ssize_t)
 
@@ -470,6 +485,7 @@ def start_system_tray_thread():
             elif lparam == WM_RBUTTONUP:
                 hmenu = user32.CreatePopupMenu()
                 user32.AppendMenuW(hmenu, MF_STRING, ID_SHOW, "Show KeyVibes")
+                user32.AppendMenuW(hmenu, MF_STRING, ID_MINI, "Toggle Mini Key-Cast HUD")
                 user32.AppendMenuW(hmenu, MF_STRING, ID_MUTE, "Toggle Mute (Ctrl+Shift+M)")
                 user32.AppendMenuW(hmenu, MF_STRING, ID_QUIT, "Quit KeyVibes")
                 pt = wintypes.POINT()
@@ -479,6 +495,8 @@ def start_system_tray_thread():
                 user32.DestroyMenu(hmenu)
                 if cmd == ID_SHOW:
                     show_main_window()
+                elif cmd == ID_MINI:
+                    EVENT_BROKER.broadcast("toggle-mini-mode", {})
                 elif cmd == ID_MUTE:
                     EVENT_BROKER.broadcast("global-toggle-mute", {})
                 elif cmd == ID_QUIT:
@@ -647,6 +665,14 @@ class CustomHandler(http.server.SimpleHTTPRequestHandler):
             try:
                 data = self.read_json_body()
                 APP_STATE["minimize_to_tray"] = bool(data.get("minimizeToTray", True))
+                self.send_json(200, {"status": "ok"})
+            except Exception as e:
+                self.send_json(400, {"status": "error", "message": str(e)})
+            return
+        if self.path == "/api/window/mini-mode":
+            try:
+                data = self.read_json_body()
+                set_mini_mode_window(bool(data.get("enabled", False)))
                 self.send_json(200, {"status": "ok"})
             except Exception as e:
                 self.send_json(400, {"status": "error", "message": str(e)})

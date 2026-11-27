@@ -1,67 +1,96 @@
-# KeyVibes — Metallic, Mechanical & Custom Voice Keyboard Studio
+<div align="center">
 
-A modern desktop keyboard sound studio built with **Tauri (Rust + Win32 API)** and a **Python desktop companion (`pywebview`)**, featuring ultra-low-latency Web Audio synthesis, authentic mechanical switch packs, an in-app Voice Studio, and background Windows integration.
+# ⚡ KeyVibes — Mechanical Keyboard Sound & Voice Studio
+
+**Ultra-low-latency desktop keyboard sound studio with 3D spatial acoustics, real-time Switch Modding Lab, built-in AI/Mic Voice Studio, Smart Shortcut triggers, and Mini Key-Cast HUD.**
+
+[![Tauri v2](https://img.shields.io/badge/Tauri-v2-24C8DB?style=for-the-badge&logo=tauri&logoColor=white)](https://tauri.app)
+[![Rust](https://img.shields.io/badge/Rust-Win32%20Global%20Hook-000000?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org)
+[![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Jayvirsinh270/mechvibe/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-00ff88?style=for-the-badge)](LICENSE)
+
+<br/>
+
+![KeyVibes Desktop Studio Preview](docs/preview.png)
+
+</div>
 
 ---
 
-## Features
+## Why KeyVibes? (KeyVibes vs. Alternatives)
+
+| Feature | KeyVibes | Mechvibes | Soundplant |
+| :--- | :---: | :---: | :---: |
+| **Realistic Switch Packs** (Holy Panda, Cream, Black Ink, Model M, Box Navy, Topre) | ✅ | ✅ | ❌ |
+| **Dual-Action Audio** (Downstroke + Spring Upstroke) & Row Acoustics (`R0–R4`) | ✅ | Partial | ❌ |
+| **3D Binaural Stereo Panning** (Left-to-right ear stage) | ✅ | ❌ | ❌ |
+| **🎛️ Live Switch Lab DSP** (Real-time Thock, Krytox Lube & Desk Reverb) | ✅ | ❌ | ❌ |
+| **🎙️ Built-in Voice Studio** (AI Neural TTS + In-App Mic Recorder per key) | ✅ | ❌ | Audio files only |
+| **⚡ Smart Shortcut & Word Triggers** (`Ctrl+S`, `Ctrl+C/V`, `gg`, `boom`) | ✅ | ❌ | ❌ |
+| **🎥 Pop-Out Floating Mini Key-Cast HUD** (Always-on-top + Live Spectrum) | ✅ | ❌ | ❌ |
+| **🎮 Game Auto-Mute & Per-App Switch Rules** (`Code.exe`, `winword.exe`) | ✅ | ❌ | ❌ |
+| **📦 Mechvibes `.zip` Community Pack Importer** (v1 & v2) | ✅ | ✅ | ❌ |
+
+---
+
+## ✨ Features
 
 ### 1. Acoustic Realism & Switch Library
-- **6 Realistic Mechanical Switch Packs** (with row-based keycap height acoustics `R0–R4` and dedicated stabilized `Space` / `Enter` / `Backspace` press & release sounds):
-  - Holy Panda (Tactile Thock)
-  - NovelKeys Cream (Creamy Linear)
-  - Gateron Ink Black (Deep Lubed Linear)
-  - IBM Model M (Buckling Spring)
-  - Kailh Box Navy (Crisp Click-Bar)
-  - Topre (Electrostatic Dome)
-- **Synthesized Metallic & Creative Modes:**
-  - Industrial Metallic, Heavy Anvil, Cyber Click
-  - Vintage Typewriter (with carriage-return brass bell ding on `Enter`)
-  - 8-Bit Retro Arcade
-  - Lo-Fi Musical Piano (C Major Pentatonic scale across the keyboard)
-  - ASMR Water Droplets
-- **Acoustic Physics Engine:**
-  - Dual-Action downstroke + upstroke audio
-  - 3D Binaural Spatial Stereo panning based on physical key position
-  - Organic pitch & volume micro-jitter
+- **6 Studio Mechanical Switch Packs:** *Holy Panda*, *NovelKeys Cream*, *Gateron Ink Black*, *IBM Model M (Buckling Spring)*, *Kailh Box Navy*, and *Topre (Electrostatic Dome)* with row-sculpted `R0–R4` samples and stabilized `Space` / `Enter` / `Backspace` press & release pairs.
+- **Creative & Musical Themes:** *Vintage Typewriter (with brass carriage bell ding on `Enter`)*, *8-Bit Retro Arcade*, *Lo-Fi Musical Piano (C Major Pentatonic)*, *ASMR Water Droplets*, and 3 *Metallic* profiles.
+- **3D Spatial Stereo & Human Micro-Jitter:** Automatically pans audio left-to-right across headphones based on physical key location with subtle strike variations.
 
-### 2. Built-in Voice Studio (Per-Key Custom Voices)
-- **AI Neural Voice Maker:** Type any phrase and generate neural voice clips via `edge-tts` (`run_desktop.py`).
-- **In-App Microphone Recorder:** Record your own voice clip directly inside the app and bind it to any key.
-- **Custom File Upload & Presets:** Load `.wav` or `.mp3` files per key with custom volume offsets.
+### 2. 🎛️ Live Switch Modding Lab (Real-Time DSP)
+Sculpt any switch pack on the fly via Web Audio biquad & convolution filters:
+- **Thock / Sub-Bass (`180 Hz` Low-Shelf)**
+- **Krytox Lube Smoothness (`2.5 kHz – 20 kHz` Low-Pass)**
+- **Click / Spring Presence (`3.8 kHz` Peaking)**
+- **Desk Mat & Case Reverb** (procedurally synthesized room impulse response)
+- Instant presets: *Stock Factory*, *Krytox Lubed + Tape Mod*, *Deep Marble Thock*, *Aluminum Desk Echo*.
 
-### 3. Mechvibes Community Soundpack Importer (`.zip`)
-- Drag & drop or browse Mechvibes v1 (`libuiohook` scancodes) and v2 (`KeyboardEvent.code`) `.zip` packs (both single-sprite `.ogg/.wav` and multi-file packs).
-- Supports disk persistence via `run_desktop.py` and client-side `IndexedDB` + native ZIP extraction in standalone Tauri builds.
+### 3. 🎙️ Voice Studio & ⚡ Smart Triggers
+- **AI Neural Voice Maker:** Type any phrase (`"Jump!"`, `"Execute!"`, `"Boom!"`), pick from 5 neural voices (`edge-tts`), preview, and bind to any key.
+- **In-App Microphone Recorder:** Record 0.5–5s voice clips right inside the modal and bind directly to a key.
+- **Smart Shortcut Chimes & Word Reactions:** Pleasant subtle audio feedback on `Ctrl+S`, `Ctrl+C`, `Ctrl+V`, `Ctrl+Z`, and `CapsLock`, plus customizable local word triggers (`boom`, `gg`, etc.).
 
-### 4. Background Windows Power Features
-- **Global Keyboard Hook (`WH_KEYBOARD_LL`)**: Plays sounds across all apps even when minimized.
-- **Global Mute Hotkey**: `Ctrl + Shift + M` toggles mute anywhere in Windows.
-- **Windows System Tray**: Hide/close to tray with left-click restore and tray menu.
-- **Game Auto-Mute & Per-App Smart Profiles**: Automatically mutes during fullscreen/game processes or switches soundpacks per `.exe` (e.g., `Code.exe`, `winword.exe`).
-- **Live WPM & Combo Overdrive FX**: Real-time typing speed tracker, peak WPM, and keyboard glow tiers (`Flow State`, `Hyper Drive`, `Godspeed`).
+### 4. 🎨 3D Keycap Skins, Live Spectrum & Mini Key-Cast HUD
+- **4 Board Skins:** *Cyberpunk Obsidian*, *1984 Retro Beige*, *Sakura Pastel*, and *Crystal Neon RGB* with tactile key depression and RGB neighbor shockwave ripples.
+- **60fps Live DSP Visualizer** & **WPM Combo Overdrive** (`Flow State`, `Hyper Drive`, `Godspeed`).
+- **Floating Mini HUD:** Always-on-top translucent pill showing live spectrum bars, last 5 keystrokes/shortcuts, and WPM.
+
+### 5. Background Power Utility
+- **Global Windows Keyboard Hook (`WH_KEYBOARD_LL`)** + **`Ctrl + Shift + M`** global mute hotkey.
+- **Windows System Tray** with minimize/close-to-tray support.
+- **Game Auto-Mute & Per-App Auto-Switch Rules** (`Code.exe`, `winword.exe`, fullscreen games).
 
 ---
 
-## Running Locally
+## 🚀 Quick Start
 
-### Option 1: Tauri Desktop App (Rust + WebView2)
-Prerequisites: Rust (`rustup`), Node.js, and Microsoft C++ Build Tools.
+### Download Installer (Recommended)
+Grab the latest `KeyVibes_0.1.0_x64-setup.exe` or `.msi` from **[GitHub Releases](https://github.com/Jayvirsinh270/mechvibe/releases)**.
+
+### Run or Build From Source
+
+#### Option A: Tauri Native Desktop App (Rust + WebView2)
+Prerequisites: [Rust](https://rustup.rs), Node.js, and Microsoft Visual Studio C++ Build Tools.
 ```bash
 npm install
 npm run tauri dev
 ```
-Build Windows `.exe` / `.msi` installers:
+Build optimized Release `.exe` / `.msi` installers:
 ```bash
 npm run tauri build
 ```
 
-### Option 2: Python Desktop Runner (`pywebview` + AI TTS + Tray)
+#### Option B: Python Companion Runner (`pywebview` + AI TTS)
+Required for local `/api/tts` neural voice generation & disk-extracted `.zip` packs:
 ```bash
 python run_desktop.py
 ```
 
 ---
 
-## Credits
-- Realistic mechanical switch recordings (`holypanda`, `cream`, `blackink`, `buckling`, `boxnavy`, `topre`) sourced from MIT-licensed **kbsim** / **rustyvibes-v2** / **Mechvibes** soundpack assets.
+## Credits & License
+- Licensed under the **[MIT License](LICENSE)** — Copyright © 2026 [Jayvirsinh270](https://github.com/Jayvirsinh270).
+- Mechanical switch samples (`holypanda`, `cream`, `blackink`, `buckling`, `boxnavy`, `topre`) sourced from MIT-licensed **kbsim** / **rustyvibes-v2** / **Mechvibes** soundpacks.

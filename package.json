@@ -1,7 +1,9 @@
 {
-  "name": "tauri-app",
+  "name": "keyvibes",
   "private": true,
   "version": "0.1.0",
+  "description": "KeyVibes — Mechanical Keyboard Sound & Custom Voice Studio",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "tauri": "tauri"

@@ -6,7 +6,7 @@ use std::time::Duration;
 use tauri::{
     menu::{Menu, MenuItem},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
-    AppHandle, Emitter, Manager, WindowEvent,
+    AppHandle, Emitter, LogicalSize, Manager, Size, WindowEvent,
 };
 
 #[cfg(target_os = "windows")]
@@ -55,6 +55,17 @@ fn hide_to_tray(window: tauri::Window) {
 #[tauri::command]
 fn set_minimize_to_tray(enabled: bool) {
     MINIMIZE_TO_TRAY.store(enabled, Ordering::Relaxed);
+}
+
+#[tauri::command]
+fn set_mini_mode(window: tauri::Window, enabled: bool) {
+    if enabled {
+        let _ = window.set_always_on_top(true);
+        let _ = window.set_size(Size::Logical(LogicalSize::new(460.0, 148.0)));
+    } else {
+        let _ = window.set_always_on_top(false);
+        let _ = window.set_size(Size::Logical(LogicalSize::new(1140.0, 820.0)));
+    }
 }
 
 #[tauri::command]
@@ -330,16 +341,20 @@ pub fn run() {
         .setup(|app| {
             // Setup System Tray
             let show_i = MenuItem::with_id(app, "show", "Show / Hide KeyVibes", true, None::<&str>)?;
+            let mini_i = MenuItem::with_id(app, "mini", "Toggle Mini Key-Cast HUD", true, None::<&str>)?;
             let mute_i = MenuItem::with_id(app, "mute", "Toggle Mute (Ctrl+Shift+M)", true, None::<&str>)?;
             let quit_i = MenuItem::with_id(app, "quit", "Quit KeyVibes", true, None::<&str>)?;
-            let menu = Menu::with_items(app, &[&show_i, &mute_i, &quit_i])?;
+            let menu = Menu::with_items(app, &[&show_i, &mini_i, &mute_i, &quit_i])?;
 
             let mut tray_builder = TrayIconBuilder::new()
                 .menu(&menu)
-                .tooltip("KeyVibes - Metallic & Voice Keyboard")
+                .tooltip("KeyVibes — Keyboard Sound & Voice Studio")
                 .show_menu_on_left_click(false)
                 .on_menu_event(|app, event| match event.id.as_ref() {
                     "show" => toggle_main_window(app),
+                    "mini" => {
+                        let _ = app.emit("toggle-mini-mode", ());
+                    }
                     "mute" => {
                         let _ = app.emit("global-toggle-mute", ());
                     }
@@ -385,6 +400,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             hide_to_tray,
             set_minimize_to_tray,
+            set_mini_mode,
             is_global_hook_active,
             get_active_app
         ])
