@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KeyVibes - Metallic & Voice Keyboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Top Navigation & Controls Header -->
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-icon">
+            <span class="icon-waves">⚡</span>
+          </div>
+          <div class="brand-text">
+            <h1>KeyVibes</h1>
+            <span class="badge-status" id="engine-status">
+              <span class="status-dot"></span> Engine Active
+            </span>
+          </div>
+        </div>
+
+        <!-- Global Master Controls -->
+        <div class="header-controls">
+          <div class="control-group">
+            <label for="profile-select">Theme Soundpack:</label>
+            <div class="profile-select-row">
+              <select id="profile-select" class="custom-select">
+                <optgroup label="Realistic Mechanical Switches (Mechvibes)">
+                  <option value="holypanda" selected>🐼 Holy Panda (Tactile Thock)</option>
+                  <option value="cream">🍦 NovelKeys Cream (Creamy Thock)</option>
+                  <option value="blackink">🖋️ Gateron Ink Black (Deep Lubed)</option>
+                  <option value="buckling">💾 IBM Model M (Buckling Spring)</option>
+                  <option value="boxnavy">⚓ Kailh Box Navy (Crisp Click-Bar)</option>
+                  <option value="topre">🪶 Topre (Electrostatic Dome)</option>
+                </optgroup>
+                <optgroup label="Creative & Musical Modes">
+                  <option value="typewriter">🕰️ Vintage Typewriter (Bell Ding!)</option>
+                  <option value="arcade">👾 8-Bit Retro Arcade</option>
+                  <option value="musical">🎹 Lo-Fi Musical Piano</option>
+                  <option value="bubble">💧 ASMR Water Droplets</option>
+                </optgroup>
+                <optgroup label="Metallic Profiles">
+                  <option value="metallic">🔩 Industrial Metallic</option>
+                  <option value="heavy_anvil">🔨 Heavy Anvil (Deep Metal)</option>
+                  <option value="cyber_click">⚡ Cyber Click (Crisp)</option>
+                </optgroup>
+                <optgroup label="Imported Community Packs" id="imported-packs-group" style="display: none;"></optgroup>
+                <optgroup label="Custom Mode">
+                  <option value="custom_voices">🎙️ Custom Voice Soundboard</option>
+                </optgroup>
+              </select>
+              <button id="btn-open-importer" class="btn-pack-import" title="Import Mechvibes Community Soundpacks (.zip)">📦 Import</button>
+            </div>
+          </div>
+
+          <div class="control-group volume-group">
+            <label for="master-volume">
+              <span id="volume-icon">🔊</span>
+              <span id="volume-label">85%</span>
+            </label>
+            <input type="range" id="master-volume" min="0" max="100" value="85" class="slider" />
+          </div>
+
+          <button id="btn-mute" class="btn-icon" title="Mute/Unmute Audio (Global Hotkey: Ctrl+Shift+M)">
+            <span class="btn-text">Mute</span>
+          </button>
+          <button id="btn-hide-tray" class="btn-icon btn-tray" title="Minimize to Windows System Tray">
+            <span class="btn-text">📥 Tray</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Acoustic Realism Physics Bar -->
+      <section class="physics-toolbar">
+        <div class="toolbar-title">
+          <span class="badge-pill">Acoustic Physics</span>
+          <span class="toolbar-desc">Acoustic Realism Suite</span>
+        </div>
+
+        <div class="physics-toggles">
+          <!-- Toggle 1: Dual Action (Down + Up) -->
+          <label class="toggle-control" title="Plays bottom-out impact on press and spring reset on key release">
+            <input type="checkbox" id="toggle-dual-action" checked />
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">↕️ Dual-Action</span>
+          </label>
+
+          <!-- Toggle 2: 3D Spatial Stereo Panning -->
+          <label class="toggle-control" title="Pans audio left-to-right based on physical key position on keyboard">
+            <input type="checkbox" id="toggle-spatial-pan" checked />
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">🎧 3D Stereo</span>
+          </label>
+
+          <!-- Toggle 3: Human Micro-Jitter -->
+          <label class="toggle-control" title="Subtle pitch and volume variations to simulate real physical finger strikes">
+            <input type="checkbox" id="toggle-jitter" checked />
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">🎯 Organic Jitter</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Desktop Power & Background UX Bar -->
+      <section class="physics-toolbar power-toolbar">
+        <div class="toolbar-title">
+          <span class="badge-pill badge-power">Background UX</span>
+          <span id="active-app-badge" class="active-app-pill" title="Currently detected Windows foreground app">🖥️ App: Detecting...</span>
+        </div>
+
+        <div class="physics-toggles">
+          <label class="toggle-control" title="Automatically mute sound during fullscreen games or known game processes">
+            <input type="checkbox" id="toggle-game-automute" checked />
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">🎮 Game Auto-Mute</span>
+          </label>
+
+          <label class="toggle-control" title="Glow and overdrive effects when typing fast">
+            <input type="checkbox" id="toggle-combo-fx" checked />
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">🔥 Combo FX</span>
+          </label>
+
+          <label class="toggle-control" title="Clicking X hides KeyVibes to the System Tray instead of exiting">
+            <input type="checkbox" id="toggle-close-tray" checked />
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">📥 Close to Tray</span>
+          </label>
+
+          <button id="btn-open-app-rules" class="btn-app-rules" title="Configure per-app auto-switch or auto-mute rules">⚡ App Rules</button>
+        </div>
+      </section>
+
+      <!-- Main Dashboard Content -->
+      <main class="main-content">
+        <!-- Live Stat Cards -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-title">Current Key</span>
+            <span class="stat-value active-key-display" id="stat-current-key">--</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-title">Live Speed <span id="stat-peak-wpm" class="peak-badge">Best: 0</span></span>
+            <span class="stat-value text-accent" id="stat-typing-speed">0 WPM</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-title">Total Keystrokes</span>
+            <span class="stat-value" id="stat-total-keys">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-title">Stereo Pan</span>
+            <span class="stat-value text-cyan" id="stat-stereo-pan">Center</span>
+          </div>
+        </div>
+
+        <!-- Interactive Virtual Keyboard Layout -->
+        <div class="keyboard-wrapper" id="keyboard-wrapper">
+          <div class="keyboard-header">
+            <span class="hint-text">💡 <strong>Global Engine:</strong> Works in any app (Hotkey: <kbd>Ctrl+Shift+M</kbd> mute) • <strong>Click any key</strong> for Voice Studio</span>
+            <div class="keyboard-header-right">
+              <div class="combo-pill" id="combo-pill">
+                <span id="combo-tier-label">⚡ Ready</span>
+                <span class="combo-count" id="combo-streak-count">0x</span>
+              </div>
+              <button id="btn-reset-mappings" class="btn-secondary-sm">Reset Custom Keys</button>
+            </div>
+          </div>
+
+          <div class="keyboard" id="visual-keyboard">
+            <!-- Row 1: Function / Numbers -->
+            <div class="kb-row">
+              <div class="key" data-code="Backquote" data-key="`">~<br>`</div>
+              <div class="key" data-code="Digit1" data-key="1">1</div>
+              <div class="key" data-code="Digit2" data-key="2">2</div>
+              <div class="key" data-code="Digit3" data-key="3">3</div>
+              <div class="key" data-code="Digit4" data-key="4">4</div>
+              <div class="key" data-code="Digit5" data-key="5">5</div>
+              <div class="key" data-code="Digit6" data-key="6">6</div>
+              <div class="key" data-code="Digit7" data-key="7">7</div>
+              <div class="key" data-code="Digit8" data-key="8">8</div>
+              <div class="key" data-code="Digit9" data-key="9">9</div>
+              <div class="key" data-code="Digit0" data-key="0">0</div>
+              <div class="key" data-code="Minus" data-key="-">-</div>
+              <div class="key" data-code="Equal" data-key="=">=</div>
+              <div class="key key-backspace" data-code="Backspace" data-key="Backspace">⌫ Backspace</div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="kb-row">
+              <div class="key key-tab" data-code="Tab" data-key="Tab">Tab ⇥</div>
+              <div class="key" data-code="KeyQ" data-key="q">Q</div>
+              <div class="key" data-code="KeyW" data-key="w">W</div>
+              <div class="key" data-code="KeyE" data-key="e">E</div>
+              <div class="key" data-code="KeyR" data-key="r">R</div>
+              <div class="key" data-code="KeyT" data-key="t">T</div>
+              <div class="key" data-code="KeyY" data-key="y">Y</div>
+              <div class="key" data-code="KeyU" data-key="u">U</div>
+              <div class="key" data-code="KeyI" data-key="i">I</div>
+              <div class="key" data-code="KeyO" data-key="o">O</div>
+              <div class="key" data-code="KeyP" data-key="p">P</div>
+              <div class="key" data-code="BracketLeft" data-key="[">[</div>
+              <div class="key" data-code="BracketRight" data-key="]">]</div>
+              <div class="key key-backslash" data-code="Backslash" data-key="\">\</div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="kb-row">
+              <div class="key key-caps" data-code="CapsLock" data-key="CapsLock">Caps ⇪</div>
+              <div class="key" data-code="KeyA" data-key="a">A</div>
+              <div class="key" data-code="KeyS" data-key="s">S</div>
+              <div class="key" data-code="KeyD" data-key="d">D</div>
+              <div class="key" data-code="KeyF" data-key="f">F</div>
+              <div class="key" data-code="KeyG" data-key="g">G</div>
+              <div class="key" data-code="KeyH" data-key="h">H</div>
+              <div class="key" data-code="KeyJ" data-key="j">J</div>
+              <div class="key" data-code="KeyK" data-key="k">K</div>
+              <div class="key" data-code="KeyL" data-key="l">L</div>
+              <div class="key" data-code="Semicolon" data-key=";">;</div>
+              <div class="key" data-code="Quote" data-key="'">'</div>
+              <div class="key key-enter" data-code="Enter" data-key="Enter">⏎ Enter</div>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="kb-row">
+              <div class="key key-shift-left" data-code="ShiftLeft" data-key="Shift">Shift ⇧</div>
+              <div class="key" data-code="KeyZ" data-key="z">Z</div>
+              <div class="key" data-code="KeyX" data-key="x">X</div>
+              <div class="key" data-code="KeyC" data-key="c">C</div>
+              <div class="key" data-code="KeyV" data-key="v">V</div>
+              <div class="key" data-code="KeyB" data-key="b">B</div>
+              <div class="key" data-code="KeyN" data-key="n">N</div>
+              <div class="key" data-code="KeyM" data-key="m">M</div>
+              <div class="key" data-code="Comma" data-key=",">,</div>
+              <div class="key" data-code="Period" data-key=".">.</div>
+              <div class="key" data-code="Slash" data-key="/">/</div>
+              <div class="key key-shift-right" data-code="ShiftRight" data-key="Shift">Shift ⇧</div>
+            </div>
+
+            <!-- Row 5: Space & Modifiers -->
+            <div class="kb-row">
+              <div class="key key-ctrl" data-code="ControlLeft" data-key="Control">Ctrl</div>
+              <div class="key key-win" data-code="MetaLeft" data-key="Meta">Win ❖</div>
+              <div class="key key-alt" data-code="AltLeft" data-key="Alt">Alt</div>
+              <div class="key key-space" data-code="Space" data-key=" ">SPACEBAR</div>
+              <div class="key key-alt" data-code="AltRight" data-key="Alt">Alt</div>
+              <div class="key key-win" data-code="MetaRight" data-key="Meta">Win ❖</div>
+              <div class="key key-ctrl" data-code="ControlRight" data-key="Control">Ctrl</div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Voice Studio Modal -->
+      <div class="modal-backdrop" id="custom-key-modal">
+        <div class="modal-dialog modal-studio">
+          <div class="modal-header">
+            <div class="modal-title-wrap">
+              <span class="studio-badge">Voice Studio</span>
+              <h3>Custom Audio for: <span id="modal-key-name" class="highlight-key">SPACE</span></h3>
+            </div>
+            <button class="btn-close" id="modal-close">&times;</button>
+          </div>
+
+          <div class="modal-body">
+            <!-- Active Assignment Status Banner -->
+            <div class="current-mapping-status" id="modal-current-status">
+              Currently using: <span class="badge-default">Theme Default Sound</span>
+            </div>
+
+            <!-- Studio Navigation Tabs -->
+            <div class="studio-tabs">
+              <button class="tab-btn active" data-tab="tab-tts">🤖 AI Voice Maker</button>
+              <button class="tab-btn" data-tab="tab-mic">🎙️ Mic Recorder</button>
+              <button class="tab-btn" data-tab="tab-file">📁 File & Presets</button>
+            </div>
+
+            <!-- Tab 1: AI Voice Maker (TTS) -->
+            <div class="tab-content active" id="tab-tts">
+              <div class="form-section">
+                <label class="section-label">Word or Phrase to Speak:</label>
+                <div class="input-with-action">
+                  <input type="text" id="tts-text-input" class="studio-input" placeholder="e.g. Space!, Execute!, Fire!, Jump!" maxlength="32" />
+                </div>
+              </div>
+
+              <div class="form-section">
+                <label class="section-label">Select AI Voice Model:</label>
+                <select id="tts-voice-select" class="custom-select full-width">
+                  <option value="en-US-GuyNeural">🎙️ Guy (Deep & Punchy Announcer)</option>
+                  <option value="en-US-JennyNeural">🎙️ Jenny (Crisp & Clear Assistant)</option>
+                  <option value="en-US-ChristopherNeural">🎙️ Christopher (Commanding & Bold)</option>
+                  <option value="en-US-AnaNeural">🎙️ Ana (Upbeat & Cheerful)</option>
+                  <option value="en-US-EricNeural">🎙️ Eric (Energetic Gamer)</option>
+                </select>
+              </div>
+
+              <div class="tts-actions-row">
+                <button id="btn-generate-tts" class="btn-primary-glow">⚡ Generate AI Voice</button>
+                <span id="tts-status-text" class="status-hint">Enter a word and click Generate</span>
+              </div>
+            </div>
+
+            <!-- Tab 2: Microphone Recorder -->
+            <div class="tab-content" id="tab-mic">
+              <div class="mic-studio-box">
+                <div class="mic-visualizer" id="mic-visualizer">
+                  <div class="mic-icon-circle" id="mic-icon-circle">
+                    <span class="mic-glyph">🎙️</span>
+                  </div>
+                  <span class="rec-timer" id="rec-timer">00:00</span>
+                </div>
+                <p class="mic-hint" id="mic-hint">Click below to record your own voice clip (0.5s - 3s)</p>
+                <div class="mic-buttons">
+                  <button id="btn-toggle-record" class="btn-record">
+                    <span class="record-dot"></span>
+                    <span id="rec-btn-text">Start Recording</span>
+                  </button>
+                  <button id="btn-play-mic" class="btn-secondary" style="display: none;">▶️ Play Recording</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Upload File & Presets -->
+            <div class="tab-content" id="tab-file">
+              <div class="form-section">
+                <label class="section-label">Select Audio File (.wav or .mp3):</label>
+                <div class="file-picker-row">
+                  <input type="file" id="custom-audio-input" accept="audio/wav, audio/mp3, audio/mpeg" style="display: none;" />
+                  <button id="btn-browse-file" class="btn-primary">📁 Choose Audio File</button>
+                  <span id="selected-file-name" class="file-name-text">No file chosen</span>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <label class="section-label">Or Pick a Quick Preset:</label>
+                <div class="preset-buttons">
+                  <button class="btn-preset" data-preset="space_voice">🎙️ "Space!" (AI Voice)</button>
+                  <button class="btn-preset" data-preset="boom">💥 "Boom!" (AI Voice)</button>
+                  <button class="btn-preset" data-preset="heavy_clank">⚙️ Heavy Clank</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Common Audio Settings (Volume Offset) -->
+            <div class="studio-footer-settings">
+              <div class="form-section">
+                <label for="key-volume-slider" class="section-label">Key Volume Offset (<span id="key-volume-val">100%</span>):</label>
+                <input type="range" id="key-volume-slider" min="10" max="150" value="100" class="slider" />
+              </div>
+
+              <div class="modal-actions">
+                <button id="btn-test-sound" class="btn-secondary">▶️ Test Sound</button>
+                <button id="btn-clear-key" class="btn-danger">🗑️ Reset to Theme</button>
+                <button id="btn-save-key" class="btn-success">💾 Bind to Key</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Soundpack Importer & Manager Modal -->
+      <div class="modal-backdrop" id="pack-importer-modal">
+        <div class="modal-dialog modal-studio">
+          <div class="modal-header">
+            <div class="modal-title-wrap">
+              <span class="studio-badge">Community Packs</span>
+              <h3>Mechvibes Soundpack Importer</h3>
+            </div>
+            <button class="btn-close" id="importer-close">&times;</button>
+          </div>
+
+          <div class="modal-body">
+            <div class="drop-zone" id="pack-drop-zone">
+              <div class="drop-icon">📦</div>
+              <p class="drop-title">Drag & Drop Mechvibes Soundpack <strong>.zip</strong> here</p>
+              <p class="drop-subtitle">Supports Mechvibes v1 & v2 community packs (single sprite .ogg/.wav or multi-file)</p>
+              <input type="file" id="pack-zip-input" accept=".zip,application/zip" style="display: none;" />
+              <button id="btn-browse-zip" class="btn-primary-glow">📁 Browse .zip File</button>
+              <p id="import-status-text" class="import-status"></p>
+            </div>
+
+            <div class="imported-list-section">
+              <label class="section-label">Installed Community Packs:</label>
+              <div id="imported-packs-list" class="imported-packs-list">
+                <p class="empty-packs-msg">No community packs imported yet. Drop a .zip above to add one!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Smart App Rules Modal (Auto-Mute & Per-App Profiles) -->
+      <div class="modal-backdrop" id="app-rules-modal">
+        <div class="modal-dialog modal-studio">
+          <div class="modal-header">
+            <div class="modal-title-wrap">
+              <span class="studio-badge">Smart Automation</span>
+              <h3>Per-App Profiles & Auto-Mute</h3>
+            </div>
+            <button class="btn-close" id="app-rules-close">&times;</button>
+          </div>
+
+          <div class="modal-body">
+            <div class="current-mapping-status" id="modal-active-app-status">
+              Foreground Process: <strong class="badge-default" id="rules-current-proc">Detecting...</strong>
+            </div>
+
+            <div class="form-section">
+              <label class="section-label">App Process Name (.exe) or Keyword:</label>
+              <div class="app-rule-input-row">
+                <input type="text" id="rule-process-input" class="studio-input" placeholder="e.g. Code.exe, winword.exe, valorant.exe" />
+              </div>
+              <div class="preset-buttons" style="margin-top: 8px;">
+                <button class="btn-preset btn-app-chip" data-proc="Code.exe">💻 Code.exe</button>
+                <button class="btn-preset btn-app-chip" data-proc="winword.exe">📝 Word</button>
+                <button class="btn-preset btn-app-chip" data-proc="Discord.exe">💬 Discord</button>
+                <button class="btn-preset btn-app-chip" data-proc="chrome.exe">🌐 Chrome</button>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <label class="section-label">Action When This App Is Focused:</label>
+              <div class="app-rule-action-row">
+                <select id="rule-action-select" class="custom-select full-width">
+                  <option value="__mute__">🔇 Auto-Mute Sound (Silent Mode)</option>
+                  <option value="holypanda">🐼 Switch to Holy Panda</option>
+                  <option value="cream">🍦 Switch to NovelKeys Cream</option>
+                  <option value="blackink">🖋️ Switch to Gateron Ink Black</option>
+                  <option value="buckling">💾 Switch to IBM Model M</option>
+                  <option value="boxnavy">⚓ Switch to Kailh Box Navy</option>
+                  <option value="topre">🪶 Switch to Topre (Quiet)</option>
+                  <option value="typewriter">🕰️ Switch to Vintage Typewriter</option>
+                  <option value="arcade">👾 Switch to 8-Bit Arcade</option>
+                  <option value="musical">🎹 Switch to Lo-Fi Piano</option>
+                  <option value="bubble">💧 Switch to ASMR Droplets</option>
+                  <option value="metallic">🔩 Switch to Industrial Metallic</option>
+                </select>
+                <button id="btn-add-app-rule" class="btn-primary-glow" style="white-space: nowrap;">+ Add Rule</button>
+              </div>
+            </div>
+
+            <div class="imported-list-section">
+              <label class="section-label">Active App Rules:</label>
+              <div id="app-rules-list" class="imported-packs-list">
+                <p class="empty-packs-msg">No custom app rules yet. Add one above!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
